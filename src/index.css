@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,405&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 14px;                     /* Default base at 14px */
+  color: #111827;                      /* Gray 900 - very crisp for general ease in reading */
+  background-color: #f8fafc;           /* Slate 50 - eye-friendly light slate canvas */
+  line-height: 1.6;
+}
+
+p, span, label, input, select, textarea, td, th, li, a, button {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 14px !important;          /* Synchronize all system content elements to exactly 14px */
+}
+
+/* Sync all tailwind base size utilities to 14px to ensure layout uniformity */
+.text-xs, .text-sm, .text-base {
+  font-size: 14px !important;
+}
+
+/* High contrast elements in light and dark mode to improve reading experience */
+.dark body {
+  color: #f3f4f6;                      /* High contrast off-white for dark mode */
+  background-color: #09090b;           /* Crisp Zinc 950 base background */
+}
+
+/* Custom visual tuning for better contrast and legibility across form controls */
+input::placeholder, textarea::placeholder {
+  color: #9ca3af;
+}
+
+.dark input::placeholder, .dark textarea::placeholder {
+  color: #52525b;
+}

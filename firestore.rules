@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId);
+    }
+
+    match /faculties/{facultyId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /classes/{classId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /semesters/{semesterId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /evaluations/{evaluationId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /evidences/{evidenceId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /notifications/{notId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /systemConfig/{configId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /passwordStore/{username} {
+      allow read, write: if false;
+    }
+
+    match /zaloGroups/{groupId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /zaloGroupMembers/{memberId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /zaloMessages/{messageId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /zaloWorkingSessions/{sessionId} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}

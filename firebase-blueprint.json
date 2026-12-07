@@ -1,0 +1,282 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User accounts including admins, faculty, advisors, monitors, and students",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "FACULTY", "ADVISOR", "MONITOR", "STUDENT"] },
+        "email": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "classId": { "type": "string" },
+        "passwordChanged": { "type": "boolean" }
+      },
+      "required": ["id", "username", "fullName", "role", "email"]
+    },
+    "Faculty": {
+      "title": "Faculty",
+      "description": "Academic faculties",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "code": { "type": "string" }
+      },
+      "required": ["id", "name", "code"]
+    },
+    "Class": {
+      "title": "Class",
+      "description": "Student classes supervised by academic advisors",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "advisorId": { "type": "string" }
+      },
+      "required": ["id", "name", "facultyId"]
+    },
+    "Semester": {
+      "title": "Semester",
+      "description": "Academic evaluation semesters",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["UNOPENED", "EVALUATING", "CLOSED"] }
+      },
+      "required": ["id", "name", "startDate", "endDate", "status"]
+    },
+    "Evaluation": {
+      "title": "Evaluation",
+      "description": "Student semester evaluation records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentMssv": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "semesterId": { "type": "string" },
+        "status": { "type": "string", "enum": ["NOT_STARTED", "STUDENT_SUBMITTED", "CLASS_SUBMITTED", "ADVISOR_APPROVED", "FACULTY_APPROVED"] },
+        "details": { "type": "array" },
+        "totalStudentScore": { "type": "number" },
+        "totalClassScore": { "type": "number" },
+        "totalAdvisorScore": { "type": "number" },
+        "ranking": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "advisorFeedback": { "type": "string" }
+      },
+      "required": ["id", "studentId", "studentName", "studentMssv", "classId", "semesterId", "status", "details"]
+    },
+    "Evidence": {
+      "title": "Evidence",
+      "description": "Document signs and file evidences supporting evaluation scores",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "evaluationId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileType": { "type": "string" },
+        "fileSize": { "type": "number" },
+        "uploadedBy": { "type": "string" },
+        "uploadedAt": { "type": "string" },
+        "contentBase64": { "type": "string" }
+      },
+      "required": ["id", "evaluationId", "itemId", "fileName", "fileType", "fileSize"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User warnings or activity notifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["INFO", "SUCCESS", "WARNING", "DANGER"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "title", "content", "type", "isRead", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "System activity logs recorded for audit compliance",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "ipAddress": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "username", "fullName", "action", "createdAt"]
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Global settings such as thresholds, item templates, parameters",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "gradingThresholds": { "type": "object" },
+        "fileSizeLimitMb": { "type": "number" },
+        "allowedFileTypes": { "type": "array" },
+        "evaluationGroups": { "type": "array" }
+      },
+      "required": ["id", "gradingThresholds", "fileSizeLimitMb"]
+    },
+    "PasswordStore": {
+      "title": "PasswordStore",
+      "description": "Stored user credential hashed passwords or simulated plaintext entries for simple auth compliance",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "password": { "type": "string" }
+      },
+      "required": ["username", "password"]
+    },
+    "ZaloGroup": {
+      "title": "ZaloGroup",
+      "description": "Zalo parent interactive group structures",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "groupName": { "type": "string" },
+        "schoolYear": { "type": "string" },
+        "classId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "advisorId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "groupName", "schoolYear", "classId", "status"]
+    },
+    "ZaloMember": {
+      "title": "ZaloMember",
+      "description": "Zalo group participant records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "groupId": { "type": "string" },
+        "userId": { "type": "string" },
+        "zaloUserId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string" },
+        "joinedAt": { "type": "string" },
+        "leftAt": { "type": "string" }
+      },
+      "required": ["id", "groupId", "zaloUserId", "fullName", "role"]
+    },
+    "ZaloMessage": {
+      "title": "ZaloMessage",
+      "description": "Zalo group chat messages",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "groupId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "messageType": { "type": "string" },
+        "content": { "type": "string" },
+        "createdTime": { "type": "string" },
+        "attachmentUrl": { "type": "string" },
+        "replyMessageId": { "type": "string" }
+      },
+      "required": ["id", "groupId", "senderId", "senderName", "senderRole", "messageType", "content", "createdTime"]
+    },
+    "ZaloWorkingSession": {
+      "title": "ZaloWorkingSession",
+      "description": "Automatically categorized workspace interactive counselor exchange session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "groupId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "totalMessages": { "type": "number" },
+        "teacherMessages": { "type": "number" },
+        "studentMessages": { "type": "number" },
+        "parentMessages": { "type": "number" },
+        "topic": { "type": "string" },
+        "summary": { "type": "string" },
+        "categories": { "type": "array" },
+        "workJournal": { "type": "string" }
+      },
+      "required": ["id", "groupId", "teacherId", "startTime", "endTime"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Unified user accounts table in Firestore"
+    },
+    "/faculties/{facultyId}": {
+      "schema": "Faculty",
+      "description": "All system academic faculties"
+    },
+    "/classes/{classId}": {
+      "schema": "Class",
+      "description": "Academic classes"
+    },
+    "/semesters/{semesterId}": {
+      "schema": "Semester",
+      "description": "Academic evaluation terms"
+    },
+    "/evaluations/{evaluationId}": {
+      "schema": "Evaluation",
+      "description": "All student score assessment sheet documents"
+    },
+    "/evidences/{evidenceId}": {
+      "schema": "Evidence",
+      "description": "Upload links or content base64 of evidences"
+    },
+    "/notifications/{notId}": {
+      "schema": "Notification",
+      "description": "Real-time warning notifications"
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "System activity logger collections"
+    },
+    "/systemConfig/{configId}": {
+      "schema": "SystemConfig",
+      "description": "Singular application parameters"
+    },
+    "/passwordStore/{username}": {
+      "schema": "PasswordStore",
+      "description": "Stored credentials"
+    },
+    "/zaloGroups/{groupId}": {
+      "schema": "ZaloGroup",
+      "description": "Stored class Zalo groups"
+    },
+    "/zaloGroupMembers/{memberId}": {
+      "schema": "ZaloMember",
+      "description": "Group member registry"
+    },
+    "/zaloMessages/{messageId}": {
+      "schema": "ZaloMessage",
+      "description": "Collected Zalo messages"
+    },
+    "/zaloWorkingSessions/{sessionId}": {
+      "schema": "ZaloWorkingSession",
+      "description": "AI segmented work sessions and journals"
+    }
+  }
+}

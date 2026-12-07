@@ -1,0 +1,6 @@
+{
+  "name": "Hệ thống đánh giá điểm rèn luyện sinh viên PDU",
+  "description": "Hệ thống tự đánh giá và quản lý kết quả điểm rèn luyện sinh viên theo học kỳ cho trường Đại học PDU.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
